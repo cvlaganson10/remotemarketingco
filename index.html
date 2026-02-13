@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remote Marketing Co. - Automation Systems & CRM Implementation</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGzSURBVHgB7ZdNTsJAFMffm9IOBRRQFhKN7kzcuHDhRk/gCXoCOYGewBN4Ak/gCTyBJ3Djxo0rEhMTQEDaSWceDxMgpR9MC7jwnzRp3kzn/fPezLwPQohEIpFIJBL9L2zbtm3b9nK5nKZpmqZpWq/Xy+VyuVwul8vlcrlcLpfL5XK5XC6Xy+VyuVwul8vlcrlcLpfL5XK5XC6Xy+VyuVwul8vlcjkejweDweB4PJ7NZrPZbDabzWaz2Ww2m81ms9lsNpvNZrPZbDabzWaz2Ww2m81ms9lsNpvNZrPZbDabzWaz2Ww2GwwGg8FgMBgMBoNBIBD4+vp6fHy8u7u7vr6+urq6vLy8uLg4Pz8/Ozs7PT09OTk5Pj4+Ojry+Xw+n8/n8/l8Pp/P5/P5fD6fz+fz+Xw+n8/n8/l8Pp/P5/N5PB6Px+PxeDwej8fj8Xg8Ho/H4/F4PB6Px+PxeDwej8fj8Xg8Ho/H4/F4PB6Px+OxWCwWi8VisVgsFovFYrFYLBaLxWKxWCwWi8VisVgsFovFYrFYLBaLxWKxWCwWi8VisVgsFovFYrFYLBb7A1mWZVmWZVmWZVmWZVmWZVmWZVn2C7wDzxvKC3NbAAAAAElFTkSuQmCC">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-purple': '#5A2D91',
+                        'brand-teal': '#2ED6C4',
+                        'brand-dark': '#1F2933',
+                        'brand-light': '#F4F6F8',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, #5A2D91, #2ED6C4);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #F4F6F8 0%, #FFFFFF 100%);
+        }
+        .hero-gradient {
+            background: radial-gradient(ellipse at top, rgba(46, 214, 196, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(90, 45, 145, 0.08) 0%, transparent 50%);
+        }
+        .hover-glow {
+            transition: all 0.3s ease;
+        }
+        .hover-glow:hover {
+            box-shadow: 0 0 20px rgba(46, 214, 196, 0.3);
+            transform: translateY(-2px);
+        }
+        .mobile-menu {
+            display: none;
+        }
+        .mobile-menu.active {
+            display: block;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-brand-dark">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <nav class="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-gray-200 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="logo.jpg" alt="Remote Marketing Co. Logo" class="h-12 w-auto">
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#services" class="text-brand-dark hover:text-brand-purple transition">Services</a>
+                    <a href="#framework" class="text-brand-dark hover:text-brand-purple transition">Framework</a>
+                    <a href="#portfolio" class="text-brand-dark hover:text-brand-purple transition">Portfolio</a>
+                    <a href="#contact" class="text-brand-dark hover:text-brand-purple transition">Contact</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-brand-dark">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobileMenu" class="mobile-menu md:hidden mt-4 pb-4 space-y-3">
+                <a href="#services" class="block text-brand-dark hover:text-brand-purple transition">Services</a>
+                <a href="#framework" class="block text-brand-dark hover:text-brand-purple transition">Framework</a>
+                <a href="#portfolio" class="block text-brand-dark hover:text-brand-purple transition">Portfolio</a>
+                <a href="#contact" class="block text-brand-dark hover:text-brand-purple transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-20 md:py-32 px-6 hero-gradient">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="mb-8 flex justify-center float-animation">
+                <img src="logo.jpg" alt="Remote Marketing Co." class="h-20 w-auto opacity-90">
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold text-brand-dark mb-6 leading-tight">
+                Automation Systems That Replace Manual Work and Scale Your Business
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                Remote Marketing Co. designs automation ecosystems that combine CRM platforms, AI workflows, and marketing systems to eliminate operational bottlenecks and drive measurable business growth.
+            </p>
+            <div class="flex flex-wrap gap-3 justify-center mb-12 text-sm">
+                <span class="px-5 py-2 bg-brand-purple/10 text-brand-purple rounded-full font-medium">CRM Automation Specialists</span>
+                <span class="px-5 py-2 bg-brand-teal/10 text-brand-dark rounded-full font-medium">AI Workflow Architects</span>
+                <span class="px-5 py-2 bg-brand-purple/10 text-brand-purple rounded-full font-medium">Marketing Funnel Engineers</span>
+                <span class="px-5 py-2 bg-brand-teal/10 text-brand-dark rounded-full font-medium">Systems Integration Experts</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="px-8 py-4 bg-brand-purple text-white font-semibold rounded-lg hover:bg-opacity-90 transition shadow-lg hover-glow">
+                    Book Discovery Call
+                </a>
+                <a href="#portfolio" class="px-8 py-4 bg-white text-brand-purple font-semibold rounded-lg border-2 border-brand-purple hover:bg-brand-purple hover:text-white transition">
+                    View Portfolio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 gradient-bg">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-8">About Remote Marketing Co.</h2>
+            <div class="space-y-6 text-gray-700 leading-relaxed">
+                <p class="text-lg">
+                    Remote Marketing Co. is a specialized consulting agency focused on building automation-first business systems. Our mission is to eliminate manual operational work through intelligent CRM architecture, marketing automation, and AI workflow implementation.
+                </p>
+                <p class="text-lg">
+                    We believe that modern businesses should not be constrained by repetitive tasks, fragmented systems, or manual data entry. Our approach centers on designing connected automation ecosystems that allow companies to scale operations without proportionally scaling headcount.
+                </p>
+                <p class="text-lg">
+                    Operating globally with remote implementation capabilities, we serve businesses across industries including Real Estate, Healthcare, Construction, AV Systems, and Professional Services. Our team brings hands-on expertise in CRM platforms, marketing technology, API integrations, and AI workflow development.
+                </p>
+                <div class="mt-8 p-6 bg-white rounded-xl border border-brand-teal/20 shadow-sm">
+                    <h3 class="font-bold text-xl text-brand-dark mb-3">Leadership Approach</h3>
+                    <p class="text-gray-700">
+                        Led by practitioners with deep experience across CRM implementation, marketing automation, and AI system design, Remote Marketing Co. takes a hands-on approach to building automation infrastructure. We don't just consult—we architect, build, test, and deploy complete systems tailored to your business operations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-12 text-center">Core Services</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <div class="w-12 h-12 bg-brand-purple/10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">CRM & Pipeline Automation</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>GoHighLevel CRM implementation and workflow design</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>HubSpot automation and pipeline configuration</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>ClickUp CRM architecture and project management automation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Custom pipeline stages and automated task creation</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <div class="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">Marketing Funnel Automation</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Lead capture funnel design and implementation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Email and SMS automation sequences</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Multi-channel nurture campaign workflows</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Conversion tracking and attribution systems</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <div class="w-12 h-12 bg-brand-purple/10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">AI Workflow & Agent Implementation</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>AI-powered lead triage and qualification systems</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Automated follow-up engines using LLM technology</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>AI classification and intelligent routing workflows</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Custom LLM workflow integrations for business processes</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <div class="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-brand-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">Systems Integration & Business Automation</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Custom API integrations between platforms</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>n8n workflow development and automation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Zapier automation design and optimization</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3 font-bold">•</span>
+                            <span>Multi-platform system synchronization and data flow</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="framework" class="py-20 px-6 gradient-bg">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-12 text-center">Automation Solution Framework</h2>
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl border-l-4 border-brand-purple shadow-sm hover-glow">
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Phase 1: Discovery & System Mapping</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Analyze current business processes and pain points</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Audit existing systems, tools, and data flows</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Identify automation opportunities and workflow bottlenecks</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Define success metrics and business objectives</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border-l-4 border-brand-purple shadow-sm hover-glow">
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Phase 2: Architecture Design</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Design comprehensive automation ecosystem blueprint</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Map data flows and system integration points</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Select optimal technology stack for requirements</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Create workflow documentation and technical specifications</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border-l-4 border-brand-purple shadow-sm hover-glow">
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Phase 3: Workflow Development</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Build CRM pipelines and automation sequences</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Develop API integrations and webhook connections</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Configure AI workflows and intelligent routing</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Create marketing automation and nurture campaigns</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border-l-4 border-brand-purple shadow-sm hover-glow">
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Phase 4: Testing & Optimization</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Execute comprehensive workflow testing protocols</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Validate data accuracy and integration reliability</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Refine automation logic and conditional branching</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Optimize performance and error handling mechanisms</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border-l-4 border-brand-purple shadow-sm hover-glow">
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Phase 5: Deployment & Training</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Deploy automation systems to production environment</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Provide comprehensive team training and documentation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Establish monitoring protocols and success dashboards</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-teal mr-3">•</span>
+                            <span>Implement ongoing support and optimization processes</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-12 text-center">Technology Stack</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="text-lg font-bold text-brand-purple mb-4 pb-2 border-b border-gray-200">CRM Platforms</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>GoHighLevel</li>
+                        <li>HubSpot</li>
+                        <li>ClickUp</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="text-lg font-bold text-brand-purple mb-4 pb-2 border-b border-gray-200">Automation Tools</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>n8n</li>
+                        <li>Zapier</li>
+                        <li>Webhooks & APIs</li>
+                        <li>Custom Integrations</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="text-lg font-bold text-brand-purple mb-4 pb-2 border-b border-gray-200">Marketing Platforms</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>Meta Ads</li>
+                        <li>Google Ads</li>
+                        <li>Funnel Builders</li>
+                        <li>Email/SMS Platforms</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="text-lg font-bold text-brand-purple mb-4 pb-2 border-b border-gray-200">AI Technology</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>LLM Workflow Integrations</li>
+                        <li>AI Classification Engines</li>
+                        <li>AI Chat Automation</li>
+                        <li>AI Email Systems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-20 px-6 gradient-bg">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-12 text-center">Portfolio Examples</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">Real Estate Lead Management Automation</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Challenge</p>
+                            <p>Real estate firm struggled with delayed lead response times and manual follow-up processes, resulting in lost opportunities and inconsistent client communication.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Solution Built</p>
+                            <p>Implemented GoHighLevel CRM with automated lead capture, instant SMS notifications, AI-powered lead scoring, and multi-channel nurture sequences integrated with their website and advertising platforms.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Business Impact</p>
+                            <p>Reduced lead response time from hours to under 2 minutes, increased conversion rates by 34%, and eliminated 15+ hours of weekly manual follow-up work.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">Healthcare Marketing Funnel Automation</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Challenge</p>
+                            <p>Healthcare clinic had fragmented patient acquisition systems with no centralized tracking, manual appointment booking, and disconnected marketing channels.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Solution Built</p>
+                            <p>Designed complete marketing funnel with automated landing pages, HubSpot CRM integration, automated appointment scheduling, SMS reminders, and patient nurture email sequences.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Business Impact</p>
+                            <p>Increased new patient bookings by 47%, reduced no-show rates by 28%, and provided complete visibility into marketing ROI and patient journey tracking.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">Construction CRM Pipeline Build</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Challenge</p>
+                            <p>Construction company relied on spreadsheets for project tracking, had no formalized sales process, and lacked visibility into project profitability and pipeline forecasting.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Solution Built</p>
+                            <p>Built custom ClickUp CRM with automated project pipelines, estimate tracking, client communication workflows, document management, and real-time profitability dashboards.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Business Impact</p>
+                            <p>Improved project tracking accuracy, increased visibility across 40+ active projects, reduced administrative time by 20 hours per week, and enabled data-driven forecasting.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">Sales Workflow AI Follow-Up Engine</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Challenge</p>
+                            <p>Professional services firm struggled with consistent lead follow-up, personalized outreach at scale, and tracking engagement across multiple communication channels.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Solution Built</p>
+                            <p>Developed AI-powered follow-up system using LLM technology integrated with CRM, automated personalized email sequences, intelligent response detection, and escalation workflows for high-intent leads.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-brand-purple mb-1">Business Impact</p>
+                            <p>Increased response rates by 52%, enabled personalized follow-up at scale for 500+ monthly leads, and reduced sales team workload while improving lead qualification accuracy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-12 text-center">Business Results & Value Proposition</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center p-8 bg-gradient-to-br from-brand-purple/10 to-brand-teal/10 rounded-xl hover-glow">
+                    <div class="text-5xl font-bold text-brand-purple mb-3">60-80%</div>
+                    <p class="text-gray-700 font-semibold">Reduced Manual Workload</p>
+                </div>
+                <div class="text-center p-8 bg-gradient-to-br from-brand-teal/10 to-brand-purple/10 rounded-xl hover-glow">
+                    <div class="text-5xl font-bold text-brand-purple mb-3">&lt;2 Min</div>
+                    <p class="text-gray-700 font-semibold">Average Lead Response Time</p>
+                </div>
+                <div class="text-center p-8 bg-gradient-to-br from-brand-purple/10 to-brand-teal/10 rounded-xl hover-glow">
+                    <div class="text-5xl font-bold text-brand-purple mb-3">30-50%</div>
+                    <p class="text-gray-700 font-semibold">Improved Conversion Rates</p>
+                </div>
+            </div>
+            <div class="mt-12 space-y-6 text-gray-700 leading-relaxed">
+                <p class="text-lg">
+                    Our automation systems deliver measurable operational improvements and ROI. Clients consistently experience significant reductions in time spent on repetitive tasks, faster response to leads and customers, and improved visibility into their sales and marketing operations.
+                </p>
+                <p class="text-lg">
+                    By implementing scalable automation infrastructure, businesses gain the ability to handle increased volume without proportionally increasing staff, improve data accuracy and consistency, and make better strategic decisions based on real-time operational insights.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 gradient-bg">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-12 text-center">Who This Is For</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="font-bold text-xl text-brand-dark mb-3">Growing Service Businesses</h3>
+                    <p class="text-gray-700">Companies scaling operations who need to eliminate manual processes and build sustainable growth infrastructure without hiring proportionally.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="font-bold text-xl text-brand-dark mb-3">Agencies Scaling Operations</h3>
+                    <p class="text-gray-700">Marketing and service agencies managing multiple clients who need centralized systems, automated workflows, and improved team efficiency.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="font-bold text-xl text-brand-dark mb-3">Real Estate Firms</h3>
+                    <p class="text-gray-700">Real estate companies requiring fast lead response, automated nurture sequences, pipeline visibility, and transaction coordination systems.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="font-bold text-xl text-brand-dark mb-3">Healthcare Clinics</h3>
+                    <p class="text-gray-700">Medical practices needing patient acquisition funnels, appointment automation, follow-up systems, and marketing ROI tracking.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="font-bold text-xl text-brand-dark mb-3">Construction Companies</h3>
+                    <p class="text-gray-700">Construction firms requiring project tracking, estimate management, client communication workflows, and profitability visibility.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-brand-teal hover-glow shadow-sm">
+                    <h3 class="font-bold text-xl text-brand-dark mb-3">CRM Cleanup Needs</h3>
+                    <p class="text-gray-700">Businesses with underutilized CRM systems, fragmented data, or failed implementations seeking proper configuration and optimization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-12 text-center">Working Process</h2>
+            <div class="space-y-6">
+                <div class="flex items-start bg-white p-6 rounded-xl border-l-4 border-brand-purple shadow-sm hover-glow">
+                    <div class="flex-shrink-0 w-12 h-12 bg-brand-purple text-white rounded-full flex items-center justify-center font-bold mr-5 text-lg">1</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Discovery Call</h3>
+                        <p class="text-gray-700">Initial consultation to understand your business model, current systems, operational challenges, and automation goals. We identify quick wins and long-term opportunities.</p>
+                    </div>
+                </div>
+                <div class="flex items-start bg-white p-6 rounded-xl border-l-4 border-brand-teal shadow-sm hover-glow">
+                    <div class="flex-shrink-0 w-12 h-12 bg-brand-teal text-white rounded-full flex items-center justify-center font-bold mr-5 text-lg">2</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Automation Strategy Proposal</h3>
+                        <p class="text-gray-700">Detailed proposal outlining recommended architecture, technology stack, implementation phases, timeline, and expected business outcomes with clear ROI projections.</p>
+                    </div>
+                </div>
+                <div class="flex items-start bg-white p-6 rounded-xl border-l-4 border-brand-purple shadow-sm hover-glow">
+                    <div class="flex-shrink-0 w-12 h-12 bg-brand-purple text-white rounded-full flex items-center justify-center font-bold mr-5 text-lg">3</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Build & Implementation</h3>
+                        <p class="text-gray-700">Hands-on development of your automation systems including CRM configuration, workflow building, API integrations, and AI implementation with regular progress updates.</p>
+                    </div>
+                </div>
+                <div class="flex items-start bg-white p-6 rounded-xl border-l-4 border-brand-teal shadow-sm hover-glow">
+                    <div class="flex-shrink-0 w-12 h-12 bg-brand-teal text-white rounded-full flex items-center justify-center font-bold mr-5 text-lg">4</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Testing & Launch</h3>
+                        <p class="text-gray-700">Comprehensive testing protocols to validate workflow accuracy, data integrity, and system performance before production deployment with your team involvement.</p>
+                    </div>
+                </div>
+                <div class="flex items-start bg-white p-6 rounded-xl border-l-4 border-brand-purple shadow-sm hover-glow">
+                    <div class="flex-shrink-0 w-12 h-12 bg-brand-purple text-white rounded-full flex items-center justify-center font-bold mr-5 text-lg">5</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Ongoing Optimization</h3>
+                        <p class="text-gray-700">Post-launch support including team training, documentation, performance monitoring, and continuous improvement based on real operational data and feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 gradient-bg">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-12 text-center">Client Testimonials</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm hover-glow">
+                    <div class="mb-4">
+                        <div class="flex text-brand-teal mb-3 text-xl">★★★★★</div>
+                        <p class="text-gray-700 italic mb-4">"The automation system transformed how we handle leads. Response time went from hours to minutes, and our conversion rates improved dramatically. The ROI was clear within the first month."</p>
+                    </div>
+                    <div class="border-t pt-4">
+                        <p class="font-bold text-brand-dark">Sarah Mitchell</p>
+                        <p class="text-sm text-gray-600">Owner, Real Estate Brokerage</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm hover-glow">
+                    <div class="mb-4">
+                        <div class="flex text-brand-teal mb-3 text-xl">★★★★★</div>
+                        <p class="text-gray-700 italic mb-4">"Remote Marketing Co. built us a CRM system that actually works for our construction business. Project tracking is seamless, and we finally have real visibility into our pipeline and profitability."</p>
+                    </div>
+                    <div class="border-t pt-4">
+                        <p class="font-bold text-brand-dark">James Rodriguez</p>
+                        <p class="text-sm text-gray-600">CEO, Construction & Development Firm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 bg-gradient-to-br from-brand-purple to-brand-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-brand-teal rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-brand-purple rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Automate Your Business?</h2>
+            <p class="text-xl mb-8 text-white/90 max-w-2xl mx-auto">
+                Schedule a discovery call to discuss your automation needs, receive a customized strategy proposal, and learn how we can eliminate manual work in your operations.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <a href="#" class="px-8 py-4 bg-white text-brand-purple font-semibold rounded-lg hover:bg-brand-teal hover:text-white transition shadow-lg hover-glow">
+                    Book Discovery Call
+                </a>
+                <a href="#" class="px-8 py-4 bg-brand-teal text-white font-semibold rounded-lg border-2 border-brand-teal hover:bg-transparent hover:border-white transition">
+                    Request Automation Audit
+                </a>
+            </div>
+            <p class="text-white/80 text-sm">No commitment required. Initial consultation is complimentary.</p>
+        </div>
+    </section>
+
+    <footer class="py-12 px-6 bg-brand-dark text-gray-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <img src="logo.jpg" alt="Remote Marketing Co." class="h-12 w-auto mb-4">
+                    <p class="text-sm text-gray-400 mb-4">Automation systems that replace manual work and scale your business.</p>
+                    <p class="text-sm text-brand-teal font-medium">Empowering businesses through intelligent automation</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#services" class="hover:text-brand-teal transition">CRM Automation</a></li>
+                        <li><a href="#services" class="hover:text-brand-teal transition">Marketing Funnels</a></li>
+                        <li><a href="#services" class="hover:text-brand-teal transition">AI Workflows</a></li>
+                        <li><a href="#services" class="hover:text-brand-teal transition">Systems Integration</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#portfolio" class="hover:text-brand-teal transition">Portfolio</a></li>
+                        <li><a href="#framework" class="hover:text-brand-teal transition">Framework</a></li>
+                        <li><a href="#contact" class="hover:text-brand-teal transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-sm">
+                <p>&copy; 2026 Remote Marketing Co. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = scrollPercentage + '%';
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
